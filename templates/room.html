@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videomost Conference</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#0b1120;
+            color:white;
+            font-family:Arial, sans-serif;
+            height:100vh;
+            overflow:hidden;
+            display:flex;
+        }
+
+        .sidebar{
+            width:340px;
+            background:rgba(17,24,39,0.95);
+            backdrop-filter:blur(20px);
+            border-right:1px solid #1e293b;
+            display:flex;
+            flex-direction:column;
+            padding:20px;
+        }
+
+        .topbar{
+            height:70px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:25px;
+        }
+
+        .room-title{
+            font-size:24px;
+            font-weight:bold;
+        }
+
+        .online-badge{
+            background:#22c55e;
+            color:white;
+            padding:8px 14px;
+            border-radius:999px;
+            font-size:14px;
+        }
+
+        .participants{
+            background:#111827;
+            border-radius:24px;
+            padding:20px;
+            margin-bottom:20px;
+        }
+
+        .participants h3{
+            margin-bottom:15px;
+        }
+
+        .participant{
+            background:#1e293b;
+            padding:12px;
+            border-radius:14px;
+            margin-bottom:10px;
+        }
+
+        .chat-box{
+            flex:1;
+            background:#111827;
+            border-radius:24px;
+            padding:20px;
+            overflow-y:auto;
+            margin-bottom:20px;
+        }
+
+        .message{
+            background:#1e293b;
+            padding:14px;
+            border-radius:14px;
+            margin-bottom:12px;
+            line-height:1.5;
+        }
+
+        .chat-input{
+            display:flex;
+            gap:10px;
+        }
+
+        .chat-input input{
+            flex:1;
+            padding:16px;
+            border:none;
+            border-radius:16px;
+            background:#1e293b;
+            color:white;
+        }
+
+        .chat-input button{
+            padding:16px 22px;
+            border:none;
+            border-radius:16px;
+            background:#2563eb;
+            color:white;
+            cursor:pointer;
+        }
+
+        .main{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+        }
+
+        .conference-header{
+            height:80px;
+            background:#111827;
+            border-bottom:1px solid #1e293b;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 30px;
+        }
+
+        .conference-title{
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .conference-status{
+            color:#22c55e;
+        }
+
+        .video-grid{
+            flex:1;
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(320px,1fr));
+            gap:25px;
+            padding:25px;
+            overflow:auto;
+        }
+
+        .video-wrapper{
+            position:relative;
+            background:#111827;
+            border-radius:30px;
+            overflow:hidden;
+            min-height:260px;
+            border:1px solid #1e293b;
+        }
+
+        .video-card{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            background:#1e293b;
+        }
+
+        .video-name{
+            position:absolute;
+            left:15px;
+            bottom:15px;
+            background:rgba(0,0,0,0.5);
+            padding:8px 14px;
+            border-radius:12px;
+            font-size:14px;
+        }
+
+        .controls{
+            height:110px;
+            background:#111827;
+            border-top:1px solid #1e293b;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:20px;
+        }
+
+        .control-btn{
+            width:70px;
+            height:70px;
+            border:none;
+            border-radius:50%;
+            background:#1e293b;
+            color:white;
+            cursor:pointer;
+            transition:0.3s;
+            font-size:14px;
+        }
+
+        .control-btn:hover{
+            transform:translateY(-5px);
+            background:#2563eb;
+        }
+
+        .leave-btn{
+            background:#ef4444;
+        }
+
+        .leave-btn:hover{
+            background:#dc2626;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="topbar">
+
+        <div class="room-title">
+            Videomost
+        </div>
+
+        <div class="online-badge">
+            Online
+        </div>
+
+    </div>
+
+    <div class="participants">
+
+        <h3>Участники</h3>
+
+        <div id="participants-list">
+
+            <div class="participant">
+                Вы
+            </div>
+
+        </div>
+
+    </div>
+
+    <div
+        class="chat-box"
+        id="chat-box"
+    >
+
+    </div>
+
+    <div class="chat-input">
+
+        <input
+            type="text"
+            id="message-input"
+            placeholder="Введите сообщение"
+        >
+
+        <button onclick="sendMessage()">
+            ➤
+        </button>
+
+    </div>
+
+</div>
+
+<div class="main">
+
+    <div class="conference-header">
+
+        <div class="conference-title">
+            {{ meeting.title }}
+        </div>
+
+        <div class="conference-status">
+            Конференция активна
+        </div>
+
+    </div>
+
+    <div class="video-grid">
+
+        <div class="video-wrapper">
+
+            <video
+                id="local-video"
+                autoplay
+                muted
+                playsinline
+                class="video-card"
+            ></video>
+
+            <div class="video-name">
+                Вы
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <button
+            class="control-btn"
+            id="camera-btn"
+            onclick="toggleCamera()"
+        >
+            📷
+        </button>
+
+        <button
+            class="control-btn"
+            id="mic-btn"
+            onclick="toggleMic()"
+        >
+            🎤
+        </button>
+
+        <button
+            class="control-btn"
+            id="screen-btn"
+            onclick="toggleScreenShare()"
+        >
+            🖥
+        </button>
+
+        <button
+            class="control-btn leave-btn"
+            onclick="window.location.href='/dashboard'"
+        >
+            ✕
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    // =====================================
+    // ROOM CODE
+    // =====================================
+
+    const roomCode =
+        window.location.pathname.split("/").pop();
+
+    // =====================================
+    // ELEMENTS
+    // =====================================
+
+    const chatBox =
+        document.getElementById("chat-box");
+
+    const participantsList =
+        document.getElementById(
+            "participants-list"
+        );
+
+    // =====================================
+    // WEBSOCKET
+    // =====================================
+
+    const socket = new WebSocket(
+        `ws://127.0.0.1:8000/ws/${roomCode}`
+    );
+
+    socket.onopen = function(){
+
+        console.log("WebSocket connected");
+
+    };
+
+    socket.onmessage = function(event){
+
+        console.log("MESSAGE:", event.data);
+
+        const data = event.data;
+
+        // CHAT MESSAGE
+
+        const message =
+            document.createElement("div");
+
+        message.className = "message";
+
+        message.innerText = data;
+
+        chatBox.appendChild(message);
+
+        chatBox.scrollTop =
+            chatBox.scrollHeight;
+
+        // PARTICIPANTS
+
+        if(
+            data.includes("подключился")
+        ){
+
+            const participant =
+                document.createElement("div");
+
+            participant.className =
+                "participant";
+
+            participant.innerText =
+                "Новый участник";
+
+            participantsList.appendChild(
+                participant
+            );
+
+        }
+
+    };
+
+    socket.onerror = function(error){
+
+        console.log(
+            "WebSocket error:",
+            error
+        );
+
+    };
+
+    // =====================================
+    // SEND MESSAGE
+    // =====================================
+
+    function sendMessage(){
+
+        const input =
+            document.getElementById(
+                "message-input"
+            );
+
+        if(
+            input.value.trim() !== ""
+        ){
+
+            socket.send(
+                "💬 " + input.value
+            );
+
+            input.value = "";
+
+        }
+
+    }
+
+    // =====================================
+    // ENTER KEY
+    // =====================================
+
+    document
+        .getElementById("message-input")
+        .addEventListener(
+            "keypress",
+            function(event){
+
+                if(event.key === "Enter"){
+
+                    sendMessage();
+
+                }
+
+            }
+        );
+
+    // =====================================
+    // STREAM VARIABLES
+    // =====================================
+
+    let localStream;
+
+    let cameraStream;
+
+    let cameraEnabled = true;
+
+    let micEnabled = true;
+
+    let screenSharing = false;
+
+    // =====================================
+    // START CAMERA
+    // =====================================
+
+    async function startCamera(){
+
+        try{
+
+            localStream =
+                await navigator
+                    .mediaDevices
+                    .getUserMedia({
+                        video:true,
+                        audio:true
+                    });
+
+            cameraStream =
+                localStream;
+
+            const video =
+                document.getElementById(
+                    "local-video"
+                );
+
+            video.srcObject =
+                localStream;
+
+        }catch(error){
+
+            console.log(error);
+
+            alert(
+                "Камера уже используется"
+            );
+
+        }
+
+    }
+
+    startCamera();
+
+    // =====================================
+    // TOGGLE CAMERA
+    // =====================================
+
+    function toggleCamera(){
+
+        if(!localStream) return;
+
+        cameraEnabled =
+            !cameraEnabled;
+
+        localStream
+            .getVideoTracks()[0]
+            .enabled =
+                cameraEnabled;
+
+    }
+
+    // =====================================
+    // TOGGLE MIC
+    // =====================================
+
+    function toggleMic(){
+
+        if(!localStream) return;
+
+        micEnabled =
+            !micEnabled;
+
+        localStream
+            .getAudioTracks()[0]
+            .enabled =
+                micEnabled;
+
+    }
+
+    // =====================================
+    // SCREEN SHARE
+    // =====================================
+
+    async function toggleScreenShare(){
+
+        if(!cameraStream) return;
+
+        const video =
+            document.getElementById(
+                "local-video"
+            );
+
+        if(!screenSharing){
+
+            try{
+
+                const screenStream =
+                    await navigator
+                        .mediaDevices
+                        .getDisplayMedia({
+                            video:true
+                        });
+
+                video.srcObject =
+                    screenStream;
+
+                localStream =
+                    screenStream;
+
+                screenSharing = true;
+
+                screenStream
+                    .getVideoTracks()[0]
+                    .onended =
+                        async function(){
+
+                    video.srcObject =
+                        cameraStream;
+
+                    localStream =
+                        cameraStream;
+
+                    screenSharing = false;
+
+                };
+
+            }catch(error){
+
+                console.log(error);
+
+            }
+
+        }else{
+
+            video.srcObject =
+                cameraStream;
+
+            localStream =
+                cameraStream;
+
+            screenSharing = false;
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

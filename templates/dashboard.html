@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videomost Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            font-family:Arial, sans-serif;
+            min-height:100vh;
+        }
+
+        .navbar{
+            height:80px;
+            background:#111827;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 40px;
+            border-bottom:1px solid #1e293b;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+            color:#3b82f6;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:20px;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#60a5fa;
+        }
+
+        .container{
+            padding:40px;
+        }
+
+        .top-section{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:40px;
+        }
+
+        .top-section h1{
+            font-size:42px;
+        }
+
+        .create-form{
+            display:flex;
+            gap:15px;
+        }
+
+        .create-form input{
+            width:300px;
+            padding:15px;
+            border:none;
+            border-radius:14px;
+            background:#1e293b;
+            color:white;
+            font-size:16px;
+        }
+
+        .create-form button{
+            padding:15px 25px;
+            border:none;
+            border-radius:14px;
+            background:#2563eb;
+            color:white;
+            cursor:pointer;
+            transition:0.3s;
+            font-size:16px;
+        }
+
+        .create-form button:hover{
+            background:#1d4ed8;
+        }
+
+        .meetings-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+            gap:25px;
+        }
+
+        .meeting-card{
+            background:#111827;
+            border-radius:24px;
+            padding:25px;
+            transition:0.3s;
+            border:1px solid #1e293b;
+        }
+
+        .meeting-card:hover{
+            transform:translateY(-5px);
+            border-color:#3b82f6;
+        }
+
+        .meeting-title{
+            font-size:24px;
+            margin-bottom:15px;
+        }
+
+        .meeting-info{
+            color:#94a3b8;
+            margin-bottom:25px;
+            line-height:1.7;
+        }
+
+        .meeting-actions{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .join-btn{
+            background:#2563eb;
+            color:white;
+            padding:12px 20px;
+            border-radius:12px;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .join-btn:hover{
+            background:#1d4ed8;
+        }
+
+        .status{
+            color:#22c55e;
+            font-size:14px;
+        }
+
+        .empty{
+            margin-top:50px;
+            text-align:center;
+            color:#94a3b8;
+            font-size:22px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        Videomost
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Главная</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+        <a href="/login">Войти</a>
+
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="top-section">
+
+        <h1>
+            Мои встречи
+        </h1>
+
+        <form
+                class="create-form"
+                action="/create-meeting"
+                method="post"
+        >
+
+            <input
+                    type="text"
+                    name="title"
+                    placeholder="Название встречи"
+                    required
+            >
+
+            <button type="submit">
+                Создать встречу
+            </button>
+
+        </form>
+
+    </div>
+
+    {% if meetings %}
+
+    <div class="meetings-grid">
+
+        {% for meeting in meetings %}
+
+        <div class="meeting-card">
+
+            <div class="meeting-title">
+                {{ meeting.title }}
+            </div>
+
+            <div class="meeting-info">
+
+                Код встречи:
+                <br>
+                <strong>{{ meeting.code }}</strong>
+
+                <br><br>
+
+                Статус:
+                <span class="status">
+                    Активна
+                </span>
+
+            </div>
+
+            <div class="meeting-actions">
+
+                <a
+                        href="/meeting/{{ meeting.code }}"
+                        class="join-btn"
+                >
+                    Войти
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty">
+
+        У вас пока нет встреч
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | Videomost</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#0f172a;
+            font-family:Arial, sans-serif;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            color:white;
+        }
+
+        .register-card{
+            width:450px;
+            background:#111827;
+            border-radius:30px;
+            padding:45px;
+            border:1px solid #1e293b;
+        }
+
+        .title{
+            text-align:center;
+            font-size:38px;
+            margin-bottom:15px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#94a3b8;
+            margin-bottom:40px;
+            line-height:1.7;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        input{
+            padding:18px;
+            border:none;
+            border-radius:16px;
+            background:#1e293b;
+            color:white;
+            font-size:16px;
+        }
+
+        input::placeholder{
+            color:#94a3b8;
+        }
+
+        button{
+            padding:18px;
+            border:none;
+            border-radius:16px;
+            background:#2563eb;
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .bottom-text{
+            margin-top:30px;
+            text-align:center;
+            color:#94a3b8;
+        }
+
+        .bottom-text a{
+            color:#3b82f6;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="register-card">
+
+    <h1 class="title">
+        Регистрация
+    </h1>
+
+    <p class="subtitle">
+        Создайте аккаунт
+        для видеоконференций
+    </p>
+
+    <form method="post" action="/register">
+
+        <input
+                type="text"
+                name="username"
+                placeholder="Имя пользователя"
+                required
+        >
+
+        <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+        >
+
+        <input
+                type="password"
+                name="password"
+                placeholder="Пароль"
+                required
+        >
+
+        <button type="submit">
+            Создать аккаунт
+        </button>
+
+    </form>
+
+    <div class="bottom-text">
+
+        Уже есть аккаунт?
+
+        <a href="/login">
+            Войти
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

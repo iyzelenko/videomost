@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videomost</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#0f172a;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        .navbar{
+            height:80px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:0 50px;
+            background:#111827;
+            border-bottom:1px solid #1e293b;
+        }
+
+        .logo{
+            font-size:30px;
+            font-weight:bold;
+            color:#3b82f6;
+        }
+
+        .nav-links{
+            display:flex;
+            gap:25px;
+        }
+
+        .nav-links a{
+            color:white;
+            text-decoration:none;
+            transition:0.3s;
+        }
+
+        .nav-links a:hover{
+            color:#60a5fa;
+        }
+
+        .hero{
+            min-height:90vh;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:80px;
+            gap:50px;
+        }
+
+        .hero-left{
+            flex:1;
+        }
+
+        .hero-left h1{
+            font-size:72px;
+            line-height:1.1;
+            margin-bottom:30px;
+        }
+
+        .hero-left span{
+            color:#3b82f6;
+        }
+
+        .hero-left p{
+            color:#94a3b8;
+            font-size:22px;
+            line-height:1.8;
+            margin-bottom:40px;
+            max-width:700px;
+        }
+
+        .hero-buttons{
+            display:flex;
+            gap:20px;
+        }
+
+        .btn-primary{
+            padding:18px 32px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            border-radius:16px;
+            cursor:pointer;
+            font-size:18px;
+            transition:0.3s;
+            text-decoration:none;
+        }
+
+        .btn-primary:hover{
+            background:#1d4ed8;
+            transform:translateY(-3px);
+        }
+
+        .btn-secondary{
+            padding:18px 32px;
+            background:#1e293b;
+            color:white;
+            border:none;
+            border-radius:16px;
+            cursor:pointer;
+            font-size:18px;
+            transition:0.3s;
+            text-decoration:none;
+        }
+
+        .btn-secondary:hover{
+            background:#334155;
+            transform:translateY(-3px);
+        }
+
+        .hero-right{
+            flex:1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .video-preview{
+            width:550px;
+            height:350px;
+            background:#111827;
+            border-radius:30px;
+            border:1px solid #1e293b;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:15px;
+            padding:20px;
+        }
+
+        .preview-card{
+            background:#1e293b;
+            border-radius:20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:#94a3b8;
+            font-size:20px;
+        }
+
+        .features{
+            padding:100px 80px;
+        }
+
+        .features-title{
+            text-align:center;
+            font-size:52px;
+            margin-bottom:70px;
+        }
+
+        .features-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+            gap:30px;
+        }
+
+        .feature-card{
+            background:#111827;
+            padding:35px;
+            border-radius:28px;
+            border:1px solid #1e293b;
+            transition:0.3s;
+        }
+
+        .feature-card:hover{
+            transform:translateY(-8px);
+            border-color:#3b82f6;
+        }
+
+        .feature-card h3{
+            margin-bottom:20px;
+            font-size:28px;
+        }
+
+        .feature-card p{
+            color:#94a3b8;
+            line-height:1.8;
+            font-size:17px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">
+        Videomost
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">Главная</a>
+
+        <a href="/register">Регистрация</a>
+
+        <a href="/login">Войти</a>
+
+        <a href="/dashboard">Dashboard</a>
+
+    </div>
+
+</div>
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <h1>
+
+            Онлайн встречи
+            <br>
+
+            <span>
+                нового поколения
+            </span>
+
+        </h1>
+
+        <p>
+
+            Современная платформа видеоконференций
+            для команд, бизнеса, обучения и общения.
+            Видеозвонки, чат, демонстрация экрана
+            и совместная работа в реальном времени.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                    href="/register"
+                    class="btn-primary"
+            >
+                Начать бесплатно
+            </a>
+
+            <a
+                    href="/login"
+                    class="btn-secondary"
+            >
+                Войти
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-right">
+
+        <div class="video-preview">
+
+            <div class="preview-card">
+                Участник 1
+            </div>
+
+            <div class="preview-card">
+                Участник 2
+            </div>
+
+            <div class="preview-card">
+                Участник 3
+            </div>
+
+            <div class="preview-card">
+                Участник 4
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2 class="features-title">
+
+        Возможности платформы
+
+    </h2>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <h3>
+                Видеозвонки
+            </h3>
+
+            <p>
+                HD видеоконференции с поддержкой
+                нескольких участников в реальном времени.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>
+                Чат
+            </h3>
+
+            <p>
+                Мгновенный обмен сообщениями
+                во время конференции через WebSocket.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>
+                Демонстрация экрана
+            </h3>
+
+            <p>
+                Возможность показывать экран,
+                вкладки браузера и приложения.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>
+                Безопасность
+            </h3>
+
+            <p>
+                Комнаты встреч, авторизация пользователей
+                и защищённое соединение.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
